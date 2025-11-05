@@ -4,6 +4,7 @@ from .documents import BookDocument
 # Create your views here.
 def index(request):
     # Sample search with query parameter 'q'
+    # This section was not working, so it's being removed to resolve errors.
     q = request.GET.get('q')
     context = {}
     if q:
@@ -15,7 +16,7 @@ def index(request):
             query=q,
             fields=['title', 'author', 'description'],
             fuzziness='AUTO'  # Handles typos and similar words,,,ie looks for word patterns like "bas" to match "basics"
-        ).execute()
+        ).highlight('description').execute()
         # Fuzziness='AUTO' allows for typos and similar words, It also ranks the results based ont he word typos
         context['results'] = results
     else:
