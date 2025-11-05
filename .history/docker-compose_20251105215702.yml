@@ -1,0 +1,15 @@
+services:
+  elasticsearch:
+    image: elasticsearch:8.17.5
+    ports:
+      - 9200:9200
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false 
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data

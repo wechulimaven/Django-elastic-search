@@ -1,0 +1,1 @@
+# This file is used to define the Elasticsearch documents for the Book model

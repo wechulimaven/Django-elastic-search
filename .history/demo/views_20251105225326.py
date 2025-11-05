@@ -1,0 +1,22 @@
+from django.shortcuts import render
+from .documents import BookDocument
+
+# Create your views here.
+def index(request):
+    # Sample search with query parameter 'q'
+    q = request.GET.get('q')
+    context = {}
+    if q:
+        # results = BookDocument.search().query("match", title=q).to_queryset() # This searches with the title field and returns a exact match of the title
+        # Multi-match query searches across title, author, and description fields
+        results = BookDocument.search().query(
+            "multi_match",
+            query=q,
+            fields=['title', 'author', 'description'],
+            fuzziness='AUTO'  # Handles typos and similar words,,,ie looks for word patterns like "bas" to match "basics"
+        ).to_queryset()
+        # Fuzziness='AUTO' allows for typos and similar words
+        context['results'] = results
+    else:
+        context['results'] = []
+    return render(request, 'index.html', context)

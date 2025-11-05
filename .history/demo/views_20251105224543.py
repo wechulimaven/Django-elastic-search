@@ -1,0 +1,13 @@
+from django.shortcuts import render
+from .documents import BookDocument
+
+# Create your views here.
+def index(request):
+    # Sample search maybe with q
+    q = request.GET.get('q')
+    if q:
+        results = BookDocument.search().query("match", title=q).to_queryset() //
+    else:
+        results = []
+    
+    return render(request, 'index.html')
